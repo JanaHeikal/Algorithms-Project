@@ -13,7 +13,7 @@ All eight tasks are implemented in Python, each with its assigned algorithmic te
 | Malak Hamdi Alkholy| 2300449 | Task 3, Task 4 |
 | Jana Sameh Hamed | 2301019| Task 2, Task 5 |
 | Abdallah Hesham Nasr | 2300718 | Task 6, Task 7 |
-| <Name D> | <ID> | Task 1, Task 8 |
+| Khaled Mohamed Hussein | 2301037 | Task 1, Task 8 |
 
 ## Tasks and techniques
 

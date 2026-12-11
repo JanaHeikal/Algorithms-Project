@@ -1,29 +1,4 @@
-"""
-Task 1 - Coin Removal            Technique: GREEDY
 
-Rule: remove a heads-up coin, then flip its ORIGINAL neighbours that are still on the table.
-Indices are 0-based.  coins is a list of 'H' / 'T'.
-
-Key idea
---------
-Look at one pair of neighbouring coins (i, i+1).  Whichever of the two is removed FIRST
-flips the other one.  So the whole process is described by choosing, for each of the n-1
-"edges" of the line, which endpoint is removed first (an orientation of a path).
-
-Coin i, when it is removed, has been flipped once for every neighbour removed before it
-(call that number in(i)).  It must be heads at that moment:
-        heads(i) XOR (in(i) mod 2) = 1
-so   in(i) must be EVEN if coin i starts H,  and ODD if it starts T.
-
-GREEDY: scan left to right.  Coin 0 has only one edge, so the edge (0,1) is FORCED.
-Then coin 1's other edge is forced by its parity requirement, and so on.  Every decision
-is forced (the locally best/only choice, never undone).  At the last coin there is no
-free edge left, so we just check its parity.  Any orientation of a path is acyclic,
-so a removal order always exists (topological order).
-
-Result: the row can be cleared  <=>  the number of heads is ODD.
-Time O(n), space O(n).
-"""
 from collections import deque
 
 
@@ -80,9 +55,9 @@ def simulate(n, coins, flips):
     return not any(alive)
 
 
-# ----------------------------------------------------------------------------------------
+
 # Test cases: run this file directly (python coin_removal.py) to run every case in test_inputs.json
-# ----------------------------------------------------------------------------------------
+
 import json
 import os
 import time

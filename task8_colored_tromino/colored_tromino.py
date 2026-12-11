@@ -1,29 +1,4 @@
-"""
-Task 8 - Colored Tromino Tiling          Technique: DIVIDE AND CONQUER
 
-Board 2^n x 2^n, one missing square (missingRow, missingCol), 0-based.
-Tile everything else with L-trominoes, colours 0,1,2, edge-sharing trominoes differ in colour.
-
-DIVIDE    cut the board into 4 quadrants of side 2^(n-1).
-          Put ONE tromino on the three centre cells that are NOT in the quadrant with the
-          missing square.  Now every quadrant has exactly one "missing" square (the real
-          hole, or the centre cell covered by the centre tromino).
-CONQUER   tile the 4 quadrants recursively (each returns a valid 3-coloured tiling).
-          Base case: 2x2 board -> one tromino (colour 0).
-COMBINE   the four sub-tilings are individually properly coloured, and permuting the three
-          colours inside a quadrant keeps it properly coloured.  So choose
-              a colour permutation for each quadrant (6 choices each, the first one fixed)
-              and a colour for the centre tromino (3 choices)
-          such that no two trominoes that touch across the quadrant borders (or touch the
-          centre tromino) share a colour.  Only the constraints that actually occur
-          (group, colour, group, colour) are collected, then at most 6*6*6*3 = 648 candidate
-          combinations are tried.  (A valid choice was found for every hole position that was
-          tested exhaustively for boards up to 16x16 and sampled up to 128x128.)
-
-Recurrence  T(n) = 4 T(n-1) + O(2^n)   (the combine only inspects the two centre lines)
-            -> Theta(4^n) = Theta(N^2) for an N x N board: linear in the number of squares.
-Space       O(4^n) for the board / output; recursion depth n.
-"""
 import itertools
 from dataclasses import dataclass
 from typing import List, Tuple
@@ -149,9 +124,8 @@ def render(n, tiles, missingRow, missingCol):
     return '\n'.join(' '.join(row) for row in g)
 
 
-# ----------------------------------------------------------------------------------------
+
 # Test cases: run this file directly (python colored_tromino.py) to run every case in test_inputs.json
-# ----------------------------------------------------------------------------------------
 import json
 import os
 import time

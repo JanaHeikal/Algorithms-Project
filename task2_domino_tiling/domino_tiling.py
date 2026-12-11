@@ -1,23 +1,4 @@
-"""
-Task 2 - Domino Tiling           Technique: BRUTE FORCE (exhaustive search with backtracking)
 
-n x n board (2 <= n <= 8), two missing squares, zero-based (row, col).
-
-Brute force = generate candidate placements systematically and test them:
-  * find the first empty square in row-major order (it MUST be covered by some domino,
-    and its left/up neighbours are already filled, so only RIGHT or DOWN are possible);
-  * try both placements; recurse; undo (backtrack) if the recursion fails.
-Every possible tiling is therefore examined (until one is found), nothing is skipped.
-
-Quick necessary conditions (checked first, they only save time):
-  * n*n - 2 must be even (every domino covers 2 squares), so odd n is impossible;
-  * a domino always covers one black and one white square, so the two missing squares
-    must have opposite colours ((r+c) parity).
-When both hold, the exhaustive search PRODUCES a tiling (for even n one always exists -
-Gomory's theorem - but the program does not rely on that: it really searches).
-
-Time: worst case exponential (every tiling of the board is a candidate); space O(n^2).
-"""
 import sys
 
 sys.setrecursionlimit(10000)
@@ -83,9 +64,9 @@ def verify(n, m1, m2, dominoes):
     return len(seen) == n * n
 
 
-# ----------------------------------------------------------------------------------------
+
 # Test cases: run this file directly (python domino_tiling.py) to run every case in test_inputs.json
-# ----------------------------------------------------------------------------------------
+
 import json
 import os
 import time

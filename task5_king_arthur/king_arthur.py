@@ -1,26 +1,4 @@
-"""
-Task 5 - King Arthur's Round Table     Technique: DYNAMIC PROGRAMMING
 
-Seat n > 2 knights around a circle so that neighbours are friends.  Each knight is friends
-with at least n/2 knights (Dirac's condition), which guarantees a seating exists - but the
-algorithm below does not need that fact: it is the classic Held-Karp style DP for a
-Hamiltonian cycle in the "friendship graph".
-
-State:   dp[mask] = bitset of knights v such that there is a path that
-         starts at knight 0, visits EXACTLY the knights in `mask`, and ends at v,
-         using only friend-to-friend steps.
-Base:    dp[{0}] = {0}
-Recurrence (add knight w not in mask, w must be a friend of the current end):
-         w in dp[mask | {w}]   if   dp[mask] & friends(w) != 0
-Answer:  a cycle exists iff some v in dp[full] is a friend of knight 0.
-Rebuild: walk backwards from v, each time picking a predecessor u in dp[mask without v]
-         who is a friend of v.
-
-Subproblems 2^(n-1), work per subproblem O(n) bit operations
-   Time  O(n * 2^n)  (O(n^2 * 2^n) with an adjacency matrix and no bitsets)
-   Space O(2^n)
-So it is intended for roughly n <= 20 (the lecture-sized instances).
-"""
 
 
 def seatKnights(n, friends):
@@ -65,10 +43,9 @@ def check(n, friends, seating):
             all(friends[seating[i]][seating[(i + 1) % n]] for i in range(n)))
 
 
-# ----------------------------------------------------------------------------------------
+
 # Test cases: run this file directly (python king_arthur.py) to run every case in test_inputs.json
-# ----------------------------------------------------------------------------------------
-import json
+
 import os
 import time
 

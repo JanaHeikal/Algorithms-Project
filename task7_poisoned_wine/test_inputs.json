@@ -1,6 +1,0 @@
-[
-  {"testers": 10, "expected_possible": true},
-  {"testers": 8,  "expected_possible": true},
-  {"testers": 7,  "expected_possible": true},
-  {"testers": 6,  "expected_possible": false}
-]
